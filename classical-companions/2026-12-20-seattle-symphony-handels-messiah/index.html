@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seattle Symphony: Handel&#x27;s Messiah — Concert Companion</title>
+<meta name="concert-title" content="Seattle Symphony: Handel&#x27;s Messiah">
+<meta name="concert-date" content="2026-12-20">
+<meta name="concert-label" content="Sunday, December 20, 2026">
+<meta name="concert-minutes" content="840">
+<meta name="concert-venue" content="S. Mark Taper Foundation Auditorium, Benaroya Hall">
+<style>
+  :root {
+    --bg: #faf7f2; --ink: #26231f; --muted: #6b645b; --accent: #2f6b4f;
+    --accent-soft: #e4efe8; --rule: #ddd5c8; --card: #fff; --warn: #fff4d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17191a; --ink: #ece8e0; --muted: #a39d92; --accent: #7fc4a0;
+            --accent-soft: #22302a; --rule: #34383a; --card: #1f2224; --warn: #3a3320; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 19px/1.65 Georgia, "Iowan Old Style", serif;
+         padding-bottom: env(safe-area-inset-bottom); }
+  header { padding: 2.5rem 1.25rem 1.25rem; max-width: 46rem; margin: 0 auto; }
+  .back { display: inline-block; font: 600 .95rem -apple-system, system-ui, sans-serif; color: var(--accent);
+          text-decoration: none; padding: .7rem 0; min-height: 44px; }
+  header .kicker { font: 600 .8rem/1 -apple-system, system-ui, sans-serif; letter-spacing: .12em;
+                   text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: .5rem 0 .4rem; }
+  .sub { color: var(--muted); margin: 0; }
+
+  /* Sticky tap-to-navigate bar */
+  nav.bar { position: sticky; top: 0; z-index: 10; background: var(--bg);
+            border-bottom: 1px solid var(--rule); padding-top: env(safe-area-inset-top); }
+  nav.bar .chips { display: flex; gap: .5rem; overflow-x: auto; padding: .6rem 1.25rem;
+                   max-width: 46rem; margin: 0 auto; -webkit-overflow-scrolling: touch; }
+  nav.bar a { flex: none; font: 600 .95rem/1 -apple-system, system-ui, sans-serif; text-decoration: none;
+              color: var(--ink); background: var(--card); border: 1px solid var(--rule);
+              padding: .8rem 1rem; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center; }
+  nav.bar a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  main { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+  section { padding-top: 2rem; scroll-margin-top: 4.6rem; }
+  h2 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 .25rem; }
+  .meta { font: .9rem/1.5 -apple-system, system-ui, sans-serif; color: var(--muted); margin: 0 0 1rem; }
+  h3 { font: 700 .85rem/1 -apple-system, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+       color: var(--accent); margin: 1.6rem 0 .5rem; }
+
+  .listen { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 1.25rem; }
+  .listen a { font: 600 1rem/1 -apple-system, system-ui, sans-serif; text-decoration: none; color: #fff;
+              background: var(--accent); padding: .9rem 1.1rem; border-radius: 12px; min-height: 44px;
+              display: inline-flex; align-items: center; gap: .4rem; }
+  .listen a.alt { background: var(--accent-soft); color: var(--accent); }
+
+  ul.map { list-style: none; padding: 0; margin: 0; border-left: 3px solid var(--accent-soft); }
+  ul.map li { padding: .35rem 0 .35rem 1rem; }
+  ul.map b { font-family: -apple-system, system-ui, sans-serif; font-size: .9rem; color: var(--accent); }
+
+  figure.score { margin: 1.25rem 0; background: var(--card); border: 1px solid var(--rule);
+                 border-radius: 12px; padding: .75rem; }
+  figure.score img { width: 100%; height: auto; display: block; background: #fff; border-radius: 6px; }
+  figure.score .slot { display: none; padding: 1.1rem; background: var(--warn); border-radius: 6px;
+                       font: .9rem/1.5 -apple-system, system-ui, sans-serif; }
+  figure.score.missing img { display: none; }
+  figure.score.missing .slot { display: block; }
+  figcaption { font: .9rem/1.5 -apple-system, system-ui, sans-serif; color: var(--muted); margin-top: .6rem; }
+
+  .callout { background: var(--accent-soft); border-radius: 12px; padding: .9rem 1.1rem; margin: 1.25rem 0;
+             font-size: .98rem; }
+  table { width: 100%; border-collapse: collapse; font: .95rem/1.45 -apple-system, system-ui, sans-serif; }
+  th, td { text-align: left; padding: .6rem .4rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td a { color: var(--accent); font-weight: 600; }
+  footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 3rem; color: var(--muted);
+           font: .85rem/1.5 -apple-system, system-ui, sans-serif; }
+  .top { display: inline-block; margin-top: 1.25rem; font: 600 .9rem -apple-system, system-ui, sans-serif;
+         color: var(--accent); text-decoration: none; padding: .6rem 0; }
+  /* companion additions */
+  section ul, section ol { padding-left: 1.3rem; }
+  section li p { margin: .1rem 0; }
+  section h4 { font: 700 1.02rem/1.3 -apple-system, system-ui, sans-serif; margin: 1.3rem 0 .3rem; }
+  blockquote { margin: 1rem 0; padding: .1rem 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
+  aside.callout { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px;
+                  padding: .8rem 1rem; margin: 1.2rem 0; font-size: .98rem; }
+  aside.callout p { margin: .4rem 0; }
+  aside.callout ul { margin: .4rem 0; }
+  aside.callout .callout-title { font: 700 .8rem/1.2 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+                                 text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+  aside.c-quote { background: transparent; border-left-color: var(--rule); font-style: italic; color: var(--muted); }
+  aside.c-important { background: var(--warn); border-left-color: #c58b00; }
+  aside.c-important .callout-title { color: #8a6100; }
+  @media (prefers-color-scheme: dark) { aside.c-important .callout-title { color: #e7b84a; } }
+  label.cb { display: flex; gap: .65rem; align-items: flex-start; min-height: 44px; padding: .3rem 0; cursor: pointer; }
+  label.cb input { width: 1.35rem; height: 1.35rem; margin-top: .25rem; flex: none; accent-color: var(--accent); }
+  section li:has(> label.cb), section li:has(> p > label.cb) { list-style: none; margin-left: -1.3rem; }
+  th, td { text-align: left; }
+
+</style>
+</head>
+<body>
+
+<header id="top">
+  <a class="back" href="../">← All companions</a>
+  <div class="kicker">Seattle Symphony</div>
+  <h1>Handel&#x27;s Messiah</h1>
+  <p class="sub">Sunday, December 20, 2026 · 2:00 pm · S. Mark Taper Foundation Auditorium, Benaroya Hall — 200 University Street, Seattle, WA 98101</p>
+</header>
+
+<nav class="bar" aria-label="Guide outline">
+  <div class="chips">
+    <a href="#program">Program</a>
+    <a href="#overview">Overview</a>
+    <a href="#listen">Listen</a>
+    <a href="#handel">Handel</a>
+    <a href="#journey">Journey</a>
+    <a href="#connections">Connections</a>
+    <a href="#final-thoughts">Final Thoughts</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="program">
+<p>The Boeing Company Gallery opens 2 hours before the concert (noon); the Samuel &amp; Althea Stroum Grand Lobby doors open 90 minutes before (12:30 pm).</p>
+<h3>Performers</h3>
+<ul>
+<li>Jean-Sébastien Vallée — Conductor</li>
+<li>Sarah Dufresne — Soprano</li>
+<li>Evelina Bosilkov — Treble (girl soprano)</li>
+<li>Nicholas Burns — Countertenor (alto)</li>
+<li>James Ley — Tenor</li>
+<li>Enrico Lagasca — Bass</li>
+<li>Seattle Symphony Chorale — Chorus</li>
+<li>Seattle Symphony — Orchestra</li>
+</ul>
+<h3>Program</h3>
+<ol>
+<li>George Frideric Handel — <em>Messiah</em>, HWV 56 (1741) (~2½ hours including one 20-minute intermission; exact cuts and intermission placement not published)</li>
+</ol>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="overview">
+  <h2>Overview</h2>
+<p><em>Messiah</em> is one piece, but it behaves like a three-act drama: prophecy and birth (Part I), suffering and victory (Part II), and resurrection and redemption (Part III). Handel wrote it in roughly 24 days in the late summer of 1741, at a low point in his London career, then took it to Dublin, where it premiered on April 13, 1742 as a charity concert. It was written for the concert hall rather than the church, and it was tied to Lent and Easter long before it became a Christmas tradition. Only the first part is really about the Nativity, which is why a December performance plays a little against the grain of the story.</p>
+<p>The arc in one sentence: darkness to light, with the emotional low point (the alto's "He was despised") sitting at the center and the "Hallelujah" chorus closing Part II, so that Part III has to build a quieter, more inward kind of joy.</p>
+<p>What makes this afternoon specific is Vallée's approach. He treats the work as a human story more than a doctrinal one, and he stages it that way: the soloists sing from memory, sit in front of the chorus, and step forward only when their moment in the story arrives. Expect a countertenor in the alto arias, a treble in the shepherds' scene, and bold ornamentation in the Italian Baroque style. Burns, Ley and Lagasca also sang in Vallée's 2024 Toronto Symphony <em>Messiah</em>, so this is a cast he has worked with before.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="listen">
+  <h2>Listen Before the Concert (Apple Music)</h2>
+<ul>
+<li><strong>Closest to Sunday's ingredients</strong> (countertenor alto, and the rare arioso version of "But lo, the angel of the Lord") — <a href="https://classical.music.apple.com/us/album/1711060241" target="_blank" rel="noopener">John Nelson, The English Concert, 2023 (Apple Music Classical)</a></li>
+<li><strong>Another countertenor alto, complete</strong> — <a href="https://classical.music.apple.com/us/album/967407410" target="_blank" rel="noopener">Harry Christophers, Handel and Haydn Society, 2014 (Apple Music Classical)</a></li>
+<li><strong>Period-instrument benchmarks</strong> — <a href="https://classical.music.apple.com/us/album/1452548212" target="_blank" rel="noopener">Trevor Pinnock, The English Concert, 1988 (Apple Music Classical)</a> · <a href="https://classical.music.apple.com/us/album/1452293464" target="_blank" rel="noopener">Christopher Hogwood, Academy of Ancient Music, 1980 (Apple Music Classical)</a></li>
+<li><strong>Big modern chorus, Vallée's own choir</strong> — <a href="https://classical.music.apple.com/us/album/715622649" target="_blank" rel="noopener">Andrew Davis, Toronto Symphony and Toronto Mendelssohn Choir, 1987 (Apple Music Classical)</a></li>
+</ul>
+<p><em>Nelson and Christophers are the best preview of the sound and casting you'll hear on Sunday. Davis is the contrast: a large, weighty choir and a modern-orchestra sound, with a mezzo rather than a countertenor on the alto part. Pinnock and Hogwood sit in between, with lean, dance-like period-instrument playing.</em></p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="handel">
+  <h2>George Frideric Handel — <em>Messiah</em>, HWV 56 (1741)</h2>
+<div class="listen"><a href="https://classical.music.apple.com/us/album/1711060241" target="_blank" rel="noopener">▶ Listen (John Nelson, The English Concert, Apple Music Classical)</a></div>
+<p>Handel had a rough start to 1741. Two failed operas left him short of money and, by most accounts, in poor health. When librettist Charles Jennens sent him a new text that summer, Handel sat down in August and wrote the whole score in about three and a half weeks, reportedly barely leaving his rooms. Jennens did something unusual with the words: there is no narrator and no named characters. He assembled passages from the King James Bible and the Book of Common Prayer's Psalter into a sequence of reflections on prophecy, sacrifice and resurrection, so the "plot" is carried by the music's mood rather than by dialogue. The forces are modest by later standards: strings, two oboes, two trumpets, timpani, continuo, chorus and four soloists.</p>
+<p>Handel took the new score to Dublin on an invitation to give charity concerts, and the first performance there was a sensation. Organizers asked ladies to leave their hoop skirts at home and gentlemen their swords, so more people could squeeze into the hall. He gave his share of the proceeds to local charities. London was cooler on it at first, but from 1750 until his death Handel conducted it every year as a benefit for the Foundling Hospital, and that charity tradition helped turn it into the most beloved choral work in English.</p>
+<p>Vallée's reading leans into the opera-without-scenery side of the piece. That means singers addressing the audience directly, ornaments that change on the repeats of an aria, and one particular piece of detective work in Part I: Handel wrote two ways of setting the angel's appearance to the shepherds, the familiar short accompanied recitative "And lo, the angel of the Lord" and a later, longer arioso beginning "But lo, the angel of the Lord." Sunday's soprano sings the arioso version. You can hear it on <a href="https://classical.music.apple.com/us/album/1711060241" target="_blank" rel="noopener">the Nelson recording</a>, where it runs about a minute and a half instead of the usual twenty seconds or so.</p>
+<h3>Movement Breakdown</h3>
+<p>Numbered to match your program cards (52 numbers in three parts, plus the unnumbered Sinfony). Voices are the standard assignments; the Symphony hasn't announced which numbers are trimmed on Sunday, so a few may not appear.</p>
+<h4>Part the First — prophecy, the birth of Christ, the shepherds</h4>
+<ul>
+<li><strong>Sinfony</strong> (unnumbered) — Orchestra. A French-style overture: a slow, dotted "Grave" followed by a quick fugal "Allegro moderato," a short journey from gloom to energy.</li>
+</ul>
+<ol>
+<li><strong>"Comfort ye, my people"</strong> — Tenor. A gentle, consoling opening; the first voice you hear is the tenor, James Ley.</li>
+<li><strong>"Ev'ry valley shall be exalted"</strong> — Tenor. A running, rising line on "exalted" that paints the valley being lifted up.</li>
+<li><strong>"And the glory of the Lord"</strong> — Chorus. The first choral entrance, a bright, rolling fugue.</li>
+<li><strong>"Thus saith the Lord of Hosts"</strong> — Bass. A short, stern recitative that sets up the next number.</li>
+<li><strong>"But who may abide the day of His coming"</strong> — Bass. A stormy, restless aria (some editions give it to the alto).</li>
+<li><strong>"And He shall purify the sons of Levi"</strong> — Chorus. Quick, twisting fugal writing, one of the choruses Handel borrowed from his own earlier music.</li>
+<li><strong>"Behold, a virgin shall conceive"</strong> — Alto. A brief recitative, the first appearance of the countertenor, Nicholas Burns.</li>
+<li><strong>"O thou that tellest good tidings to Zion"</strong> — Alto. A lilting, dance-like air.</li>
+<li><strong>"O thou that tellest good tidings to Zion"</strong> — Chorus. The same text, taken up by the choir.</li>
+<li><strong>"For behold, darkness shall cover the earth"</strong> — Bass. Hushed, murky accompanied recitative.</li>
+<li><strong>"The people that walked in darkness"</strong> — Bass. The darkness lifts slowly at "have seen a great light."</li>
+<li><strong>"For unto us a Child is born"</strong> — Chorus. Soft, busy lines that explode on "Wonderful, Counselor." One of the great showpieces of Part I.</li>
+<li><strong>Pifa (Pastoral Symphony)</strong> — Orchestra. A short, rocking 12/8 piece that imitates Italian shepherd-pipers.</li>
+<li><strong>"There were shepherds abiding in the field"</strong> — Soprano (with the treble, Evelina Bosilkov). The shepherds' scene: the card prints this as one number, but it holds several short pieces, including the rarely heard arioso version of "But lo, the angel of the Lord," sung by the soprano, Sarah Dufresne.</li>
+<li><strong>"Glory to God in the highest"</strong> — Chorus. The angels' chorus: it begins hushed and opens into full voice.</li>
+<li><strong>"Rejoice greatly, O daughter of Zion"</strong> — Soprano. A virtuosic, joyful air with long runs.</li>
+<li><strong>"Then shall the eyes of the blind be open'd"</strong> — Alto. A brief, calm recitative.</li>
+<li><strong>"He shall feed His flock like a shepherd"</strong> — Alto, then soprano. A gentle, pastoral air that hands off between voices.</li>
+<li><strong>"His yoke is easy, His burthen is light"</strong> — Chorus. A light, bouncing close to Part I.</li>
+</ol>
+<h4>Part the Second — the Passion, the resurrection and the spread of the gospel, ending with the Hallelujah chorus</h4>
+<ol start="20">
+<li><strong>"Behold the Lamb of God"</strong> — Chorus. A slow, dotted, solemn opening that changes the mood at once.</li>
+<li><strong>"He was despised and rejected"</strong> — Alto. The emotional center of the work: sighing dotted rhythms, with an angry burst in the middle section. A countertenor changes its color.</li>
+<li><strong>"Surely He hath borne our griefs"</strong> — Chorus. Heavy, jagged and dramatic.</li>
+<li><strong>"And with His stripes we are healed"</strong> — Chorus. A dense, compact fugue that usually follows without a pause.</li>
+<li><strong>"All we like sheep have gone astray"</strong> — Chorus. Lively, wandering lines that scatter, then slump into a heavy ending.</li>
+<li><strong>"All they that see Him, laugh Him to scorn"</strong> — Tenor. A short recitative of mockery.</li>
+<li><strong>"He trusted in God that He would deliver Him"</strong> — Chorus. Jeering, imitative entries.</li>
+<li><strong>"Thy rebuke hath broken His heart"</strong> — Tenor. A hushed, broken recitative.</li>
+<li><strong>"Behold, and see if there be any sorrow"</strong> — Tenor. A very short, pained arioso.</li>
+<li><strong>"He was cut off out of the land of the living"</strong> — Tenor. A brief recitative that turns toward hope.</li>
+<li><strong>"But Thou didst not leave His soul in hell"</strong> — Tenor. A bright, short air, the first hint of the resurrection.</li>
+<li><strong>"Lift up your heads, O ye gates"</strong> — Chorus. Call-and-response between groups of voices, building in volume.</li>
+<li><strong>"Unto which of the angels said He at any time"</strong> — Tenor. A brief recitative.</li>
+<li><strong>"Let all the angels of God worship Him"</strong> — Chorus. A bold, rhythmic fugue.</li>
+<li><strong>"Thou art gone up on high"</strong> — Alto. A stately air of ascension.</li>
+<li><strong>"The Lord gave the word"</strong> — Chorus. A short, bright chorus that launches the spreading of the gospel.</li>
+<li><strong>"How beautiful are the feet of them"</strong> — Soprano. A gentle, lilting air.</li>
+<li><strong>"Their sound is gone out into all lands"</strong> — Chorus. A forceful, ringing chorus.</li>
+<li><strong>"Why do the nations so furiously rage"</strong> — Bass. Fast, furious and showy, with long runs on "rage."</li>
+<li><strong>"Let us break their bonds asunder"</strong> — Chorus. Tumbling, defiant imitations.</li>
+<li><strong>"He that dwelleth in heaven"</strong> — Tenor. A very short recitative.</li>
+<li><strong>"Thou shalt break them with a rod of iron"</strong> — Tenor. A crisp, vigorous air.</li>
+<li><strong>"Hallelujah"</strong> — Chorus. D major, trumpets and timpani: the end of Part II and the best-known number in the work. Tradition says the audience stands.</li>
+</ol>
+<h4>Part the Third — faith in the resurrection, the last trumpet, and the final Amen</h4>
+<ol start="43">
+<li><strong>"I know that my Redeemer liveth"</strong> — Soprano. A calm, serene, heartfelt opening to Part III.</li>
+<li><strong>"Since by man came death"</strong> — Chorus. Hushed, almost chant-like chords that turn bright at "in Christ shall all be made alive."</li>
+<li><strong>"Behold, I tell you a mystery"</strong> — Bass. A hushed recitative before the trumpet.</li>
+<li><strong>"The trumpet shall sound"</strong> — Bass, with trumpet. A virtuosic duet, in effect a mini concerto for trumpet and voice, in da capo form.</li>
+<li><strong>"Then shall be brought to pass"</strong> — Alto. A short recitative.</li>
+<li><strong>"O death, where is thy sting?"</strong> — Alto and tenor. A buoyant, playful duet.</li>
+<li><strong>"But thanks be to God"</strong> — Chorus. A brisk, short, triumphant chorus.</li>
+<li><strong>"If God be for us"</strong> — Soprano. A warm, assured air that is often trimmed.</li>
+<li><strong>"Worthy is the Lamb that was slain"</strong> — Chorus. Broad, stately and slow, building toward the finale.</li>
+<li><strong>"Amen"</strong> — Chorus. A long fugue, the finale, and the work's last word.</li>
+</ol>
+<p><em>Your card marks no intermission; the Symphony's one 20-minute break will fall somewhere in this list (see the Note below).</em></p>
+<h3>Listen for</h3>
+<ul>
+<li>The word "exalted" in "Ev'ry valley": Handel stretches it into a long, rising run, a picture of the valley being lifted up.</li>
+<li>The jump in "For unto us a child is born" from soft, busy, whispering lines to the full chorus on "Wonderful, Counselor." The rhythmic drive barely stops.</li>
+<li>The Pifa's gentle rocking and, if the staging plays out as described, how the shepherds' scene runs as one continuous tableau from the Pifa through to "Glory to God."</li>
+<li>In "He was despised," the long-short, sighing dotted rhythm and the angry burst in the middle section, then the return of the opening sadness. Listen to how a countertenor's tone changes the color of the line compared with the usual mezzo.</li>
+<li>In "Hallelujah," the plain, unison statement "for the Lord God omnipotent reigneth" cutting through the shouted "Hallelujahs," and the trumpets and timpani punching through the texture. Also check whether the timpani sound before the chorus begins, which was a notable detail in Vallée's Toronto performances.</li>
+<li>"Why do the nations" at a very fast tempo (it was in Toronto), and how the ornaments grow in the repeated sections of the arias.</li>
+</ul>
+<h3>Note</h3>
+<p>Tradition has the audience stand for "Hallelujah." The story says King George II rose to his feet at the London performance; it was written down decades later, so treat it as lore, but the custom is alive and well. There is one 20-minute intermission. Where it falls isn't published; common choices are after Part I or after "Hallelujah," so watch the stage for cues.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="journey">
+  <h2>The Emotional Arc of the Program</h2>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Part I — Prophecy and Nativity</strong></td>
+<td>Consolation, expectation, pastoral wonder</td>
+</tr>
+<tr>
+<td><strong>Part II — Passion</strong></td>
+<td>Grief, scorn, defiance</td>
+</tr>
+<tr>
+<td><strong>"Hallelujah" (end of Part II)</strong></td>
+<td>Public, blazing triumph</td>
+</tr>
+<tr>
+<td><strong>Part III — Redemption</strong></td>
+<td>Serene, awestruck, jubilant</td>
+</tr>
+</tbody>
+</table>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="connections">
+  <h2>Musical Connections</h2>
+<h3>Handel recycling his own music</h3>
+<p>Four of the choruses in <em>Messiah</em>, including "For unto us a child is born" and "And He shall purify," began life in Handel's earlier Italian chamber duets, written for very different words. This was routine for Baroque composers, and a good reminder that "word painting" here is often the result of a clever fit between old music and new text.</p>
+<h3>Charity, Dublin and Seattle</h3>
+<p>The piece began as a fundraiser in Dublin, and the Foundling Hospital performances kept that tradition going. The Seattle Symphony's first recorded <em>Messiah</em> was on December 10, 1978, at the Seattle Center Opera House, conducted by Richard Buckley with the Seattle Symphony Chorale, and the work has been a December fixture ever since.</p>
+<h3>Voices in Handel's time</h3>
+<p>Handel wrote for the singers he had: Italian-trained opera voices, English choirboys and a mix of men and women. A countertenor in the alto arias and a treble in the shepherds' scene are therefore nods to the sounds of his era, not novelties. Vallée's semi-staged, memorized approach also comes from the opera house, which is where Handel learned to shape a dramatic arc. If you're curious how others have rethought the score, Mozart rewrote its orchestration in 1789 for performances in Vienna.</p>
+<h3>Vallée and Toronto</h3>
+<p>Vallée is the artistic director of the 160-voice Toronto Mendelssohn Choir, which has its own long <em>Messiah</em> tradition; the 1987 Andrew Davis recording above has that choir in it. In Toronto in 2024 he conducted this same style of performance, with the soloists walking forward from behind the orchestra, so expect the same theatrical instincts here.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="final-thoughts">
+  <h2>Final Thoughts</h2>
+<p><em>Messiah</em> ends where it began, in a kind of consolation, but by the time the "Amen" arrives the meaning of that comfort has changed: the music has gone through the grief of Part II and the defiance of "Hallelujah," and what is left is quiet and sure. With Vallée's singers facing the audience and stepping out of the chorus into their own scenes, you may find the story reads as a human one first, a journey from fear to hope that any listener can follow, and the last long "Amen" feels less like a conclusion than a door closing gently on a full room.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+</main>
+
+<footer>
+  <a class="back" href="../">← All companions</a>
+</footer>
+
+<script>
+  // Highlight the current section in the sticky bar.
+  var links = {};
+  document.querySelectorAll('nav.bar a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        Object.values(links).forEach(function (a) { a.classList.remove('on'); });
+        var a = links[e.target.id];
+        if (a) { a.classList.add('on'); a.scrollIntoView({ inline: 'center', block: 'nearest' }); }
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+  // Remember checklist ticks on this device (best effort).
+  var boxes = document.querySelectorAll('input[type=checkbox]');
+  var key = 'cb:' + location.pathname;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  boxes.forEach(function (b, i) {
+    if (saved[i]) b.checked = true;
+    b.addEventListener('change', function () {
+      saved[i] = b.checked;
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+</script>
+</body>
+</html>
