@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oregon Symphony: New Year’s Eve with Beethoven’s Ninth — Concert Companion</title>
+<meta name="concert-title" content="Oregon Symphony: New Year’s Eve with Beethoven’s Ninth">
+<meta name="concert-date" content="2026-12-30">
+<meta name="concert-label" content="Wednesday, December 30, 2026">
+<meta name="concert-minutes" content="1170">
+<meta name="concert-venue" content="Arlene Schnitzer Concert Hall">
+<style>
+  :root {
+    --bg: #faf7f2; --ink: #26231f; --muted: #6b645b; --accent: #2f6b4f;
+    --accent-soft: #e4efe8; --rule: #ddd5c8; --card: #fff; --warn: #fff4d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17191a; --ink: #ece8e0; --muted: #a39d92; --accent: #7fc4a0;
+            --accent-soft: #22302a; --rule: #34383a; --card: #1f2224; --warn: #3a3320; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 19px/1.65 Georgia, "Iowan Old Style", serif;
+         padding-bottom: env(safe-area-inset-bottom); }
+  header { padding: 2.5rem 1.25rem 1.25rem; max-width: 46rem; margin: 0 auto; }
+  .back { display: inline-block; font: 600 .95rem -apple-system, system-ui, sans-serif; color: var(--accent);
+          text-decoration: none; padding: .7rem 0; min-height: 44px; }
+  header .kicker { font: 600 .8rem/1 -apple-system, system-ui, sans-serif; letter-spacing: .12em;
+                   text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: .5rem 0 .4rem; }
+  .sub { color: var(--muted); margin: 0; }
+
+  /* Sticky tap-to-navigate bar */
+  nav.bar { position: sticky; top: 0; z-index: 10; background: var(--bg);
+            border-bottom: 1px solid var(--rule); padding-top: env(safe-area-inset-top); }
+  nav.bar .chips { display: flex; gap: .5rem; overflow-x: auto; padding: .6rem 1.25rem;
+                   max-width: 46rem; margin: 0 auto; -webkit-overflow-scrolling: touch; }
+  nav.bar a { flex: none; font: 600 .95rem/1 -apple-system, system-ui, sans-serif; text-decoration: none;
+              color: var(--ink); background: var(--card); border: 1px solid var(--rule);
+              padding: .8rem 1rem; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center; }
+  nav.bar a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  main { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+  section { padding-top: 2rem; scroll-margin-top: 4.6rem; }
+  h2 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 .25rem; }
+  .meta { font: .9rem/1.5 -apple-system, system-ui, sans-serif; color: var(--muted); margin: 0 0 1rem; }
+  h3 { font: 700 .85rem/1 -apple-system, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+       color: var(--accent); margin: 1.6rem 0 .5rem; }
+
+  .listen { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 1.25rem; }
+  .listen a { font: 600 1rem/1 -apple-system, system-ui, sans-serif; text-decoration: none; color: #fff;
+              background: var(--accent); padding: .9rem 1.1rem; border-radius: 12px; min-height: 44px;
+              display: inline-flex; align-items: center; gap: .4rem; }
+  .listen a.alt { background: var(--accent-soft); color: var(--accent); }
+
+  ul.map { list-style: none; padding: 0; margin: 0; border-left: 3px solid var(--accent-soft); }
+  ul.map li { padding: .35rem 0 .35rem 1rem; }
+  ul.map b { font-family: -apple-system, system-ui, sans-serif; font-size: .9rem; color: var(--accent); }
+
+  figure.score { margin: 1.25rem 0; background: var(--card); border: 1px solid var(--rule);
+                 border-radius: 12px; padding: .75rem; }
+  figure.score img { width: 100%; height: auto; display: block; background: #fff; border-radius: 6px; }
+  figure.score .slot { display: none; padding: 1.1rem; background: var(--warn); border-radius: 6px;
+                       font: .9rem/1.5 -apple-system, system-ui, sans-serif; }
+  figure.score.missing img { display: none; }
+  figure.score.missing .slot { display: block; }
+  figcaption { font: .9rem/1.5 -apple-system, system-ui, sans-serif; color: var(--muted); margin-top: .6rem; }
+
+  .callout { background: var(--accent-soft); border-radius: 12px; padding: .9rem 1.1rem; margin: 1.25rem 0;
+             font-size: .98rem; }
+  table { width: 100%; border-collapse: collapse; font: .95rem/1.45 -apple-system, system-ui, sans-serif; }
+  th, td { text-align: left; padding: .6rem .4rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td a { color: var(--accent); font-weight: 600; }
+  footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 3rem; color: var(--muted);
+           font: .85rem/1.5 -apple-system, system-ui, sans-serif; }
+  .top { display: inline-block; margin-top: 1.25rem; font: 600 .9rem -apple-system, system-ui, sans-serif;
+         color: var(--accent); text-decoration: none; padding: .6rem 0; }
+  /* companion additions */
+  section ul, section ol { padding-left: 1.3rem; }
+  section li p { margin: .1rem 0; }
+  section h4 { font: 700 1.02rem/1.3 -apple-system, system-ui, sans-serif; margin: 1.3rem 0 .3rem; }
+  blockquote { margin: 1rem 0; padding: .1rem 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
+  aside.callout { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px;
+                  padding: .8rem 1rem; margin: 1.2rem 0; font-size: .98rem; }
+  aside.callout p { margin: .4rem 0; }
+  aside.callout ul { margin: .4rem 0; }
+  aside.callout .callout-title { font: 700 .8rem/1.2 -apple-system, system-ui, sans-serif; letter-spacing: .08em;
+                                 text-transform: uppercase; color: var(--accent); margin-bottom: .2rem; }
+  aside.c-quote { background: transparent; border-left-color: var(--rule); font-style: italic; color: var(--muted); }
+  aside.c-important { background: var(--warn); border-left-color: #c58b00; }
+  aside.c-important .callout-title { color: #8a6100; }
+  @media (prefers-color-scheme: dark) { aside.c-important .callout-title { color: #e7b84a; } }
+  label.cb { display: flex; gap: .65rem; align-items: flex-start; min-height: 44px; padding: .3rem 0; cursor: pointer; }
+  label.cb input { width: 1.35rem; height: 1.35rem; margin-top: .25rem; flex: none; accent-color: var(--accent); }
+  section li:has(> label.cb), section li:has(> p > label.cb) { list-style: none; margin-left: -1.3rem; }
+  th, td { text-align: left; }
+
+</style>
+</head>
+<body>
+
+<header id="top">
+  <a class="back" href="../">← All companions</a>
+  <div class="kicker">Oregon Symphony</div>
+  <h1>New Year’s Eve with Beethoven’s Ninth</h1>
+  <p class="sub">Wednesday, December 30, 2026 · 7:30 pm · Arlene Schnitzer Concert Hall — 1037 SW Broadway, Portland, OR 97205</p>
+</header>
+
+<nav class="bar" aria-label="Guide outline">
+  <div class="chips">
+    <a href="#program">Program</a>
+    <a href="#overview">Overview</a>
+    <a href="#listen">Listen</a>
+    <a href="#beethoven">Beethoven</a>
+    <a href="#journey">Journey</a>
+    <a href="#connections">Connections</a>
+    <a href="#final-thoughts">Final Thoughts</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="program">
+<p><em>About 1 hour 14 minutes, no intermission, and it starts promptly. The listing mentions a balloon drop, and the balloons may contain latex.</em></p>
+<h3>Performers</h3>
+<ul>
+<li>Su-Han Yang — Conductor (Harold &amp; Arlene Schnitzer Associate Conductor)</li>
+<li>Laura Wilde — Soprano</li>
+<li>Isabel Signoret — Mezzo-soprano</li>
+<li>Matthew White — Tenor</li>
+<li>Norman Garrett — Baritone</li>
+<li>Oregon Symphony</li>
+<li>Members of Oregon Chorale (Jason Sabino, conductor)</li>
+<li>Members of Pacific Youth Choir (Chris Maunu, conductor)</li>
+<li>Members of Portland State University Choirs (Ethan Sperry, conductor)</li>
+</ul>
+<h3>Program</h3>
+<ol>
+<li>Ludwig van Beethoven — <em>Symphony No. 9 in D minor, "Choral"</em>, Op. 125 (1824) (~65 min)</li>
+</ol>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="overview">
+  <h2>Overview</h2>
+<p>One work, a little over an hour, with no break. Beethoven spends three movements on an orchestra alone, then in the fourth the orchestra seems to give up on its own answers and starts to sing.</p>
+<p>The arc runs from D minor to D major: a world assembling itself out of a hum, a ferocious scherzo, a long slow song, and then a finale that searches for a tune, finds one, and hands it to more and more people. The first voice doesn't enter until roughly three-quarters of the way through.</p>
+<p>It's a natural choice for the turn of the year. Leipzig has marked New Year's Eve with the Ninth since 1918, and in Japan year-end performances of <em>Daiku</em> ("the Ninth") are a huge tradition. Japan's first performance was given by German prisoners of war at the Bando camp that same year.</p>
+<p>Conductor Su-Han Yang, born in Taiwan, joined the Oregon Symphony as associate conductor in 2025 and is a first-prize winner of the Fitelberg conducting competition.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="listen">
+  <h2>Listen Before the Concert (Apple Music)</h2>
+<ul>
+<li>Beethoven, Symphony No. 9 — <a href="https://classical.music.apple.com/us/album/1495163447" target="_blank" rel="noopener">Andris Nelsons, Vienna Philharmonic (Apple Music Classical)</a> · <a href="https://classical.music.apple.com/us/album/1452510665" target="_blank" rel="noopener">John Eliot Gardiner, Orchestre Révolutionnaire et Romantique (Apple Music Classical)</a></li>
+</ul>
+<p><em>Nelsons is broad and warm; Gardiner, on period instruments, is quick and lean. Nelsons also splits the finale into eight tracks, which makes it easy to learn.</em></p>
+<p>For bar-by-bar maps and score excerpts, see the <a href="https://dboyle.com/classical-guides/beethoven-9/" target="_blank" rel="noopener">listening guide to the Ninth</a>.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="beethoven">
+  <h2>Ludwig van Beethoven — <em>Symphony No. 9 in D minor, "Choral"</em>, Op. 125 (1824)</h2>
+<div class="listen"><a href="https://classical.music.apple.com/us/album/1495163447" target="_blank" rel="noopener">▶ Listen (Andris Nelsons, Vienna Philharmonic, Apple Music Classical)</a></div>
+<p>The Philharmonic Society of London asked for this symphony, but Vienna got it first, on May 7, 1824, at the Kärntnertor Theater. Beethoven, by then almost entirely deaf, stood beside the conductor, Michael Umlauf. As the story is usually told, he was still facing the orchestra when it was over, and the alto soloist turned him around to see the applause. The performance was badly under-rehearsed and the concert lost money, yet the piece was a sensation.</p>
+<p>He had wanted to set Schiller's poem <em>To Joy</em> since he was a young man. In the finale he picks and reorders lines from it, and adds an opening of his own for the baritone: friends, not these sounds, let's have happier ones.</p>
+<p>Not everyone was won over. The composer Louis Spohr found the finale ugly and in poor taste, and in 1868 a letter to a Providence, Rhode Island newspaper complained that it was mostly screeching and oddity. Later composers had the opposite problem: it was so big that it was hard to follow. Brahms spoke of hearing a giant marching behind him and took more than twenty years to finish his First Symphony.</p>
+<p>The Ninth also has a long public life. Six weeks after the Berlin Wall opened, Leonard Bernstein led it in East Berlin on Christmas Day 1989 with musicians from both Germanys and the four occupying powers, and changed <em>Freude</em> (joy) to <em>Freiheit</em> (freedom). That performance was recorded as <a href="https://classical.music.apple.com/us/album/1452504411" target="_blank" rel="noopener"><em>Ode to Freedom</em></a>.</p>
+<h3>The sound</h3>
+<ul>
+<li>The orchestra is large: four horns, two trumpets, timpani, woodwinds in pairs and strings, plus extras that spend much of the night waiting.</li>
+<li><strong>Three trombones</strong> are silent until the middle of the second movement, and then mostly wait for the finale.</li>
+<li><strong>Piccolo, contrabassoon, triangle, cymbals and bass drum</strong> play only in the finale. When the percussionists get ready, a march is coming.</li>
+<li>The <strong>timpani</strong> are tuned in octaves for the scherzo, so they can play its main figure like a soloist.</li>
+</ul>
+<h3>Movement Breakdown</h3>
+<p>Four movements, with the fast scherzo second and the slow movement third:</p>
+<ul>
+<li><strong>I. Allegro ma non troppo, un poco maestoso:</strong> Begins with a bare hum that is neither major nor minor, and grows into a huge, jagged theme. It ends grim, with a creeping bass line and the theme hammered out by everyone.</li>
+<li><strong>II. Molto vivace:</strong> A driving scherzo built on a falling-octave knock, with a sunny trio in the middle. You might know it as the theme from NBC's old <em>Huntley-Brinkley Report</em>.</li>
+<li><strong>III. Adagio molto e cantabile:</strong> Two slow themes take turns, the first one decorated more richly each time. Listen for the long fourth-horn solo.</li>
+<li><strong>IV. Finale:</strong> A crash, a "speaking" passage for cellos and basses, the Joy tune, then voices, a march, a hymn, a double fugue and a sprint to the end. About as long as some whole symphonies.</li>
+</ul>
+<h3>Listen for</h3>
+<ul>
+<li><strong>The return in the first movement:</strong> the hushed opening comes back at full blast over a long timpani roll.</li>
+<li><strong>The timpani in the scherzo:</strong> they barge in by themselves with the octave knock.</li>
+<li><strong>The cellos and basses at the start of the finale:</strong> they reject a quotation from each earlier movement, then begin the Joy tune alone and very softly.</li>
+<li><strong>The baritone's first words:</strong> the first singing of the night, in phrases much like the ones the low strings "spoke."</li>
+<li><strong>The silence before the march:</strong> after the chorus holds "before God," a grunt from bassoons and bass drum starts from almost nothing.</li>
+</ul>
+<h3>Words to catch</h3>
+<table>
+<thead>
+<tr>
+<th>German</th>
+<th>In plain English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O Freunde, nicht diese Töne!</td>
+<td>Friends, not these sounds!</td>
+</tr>
+<tr>
+<td>Freude, schöner Götterfunken</td>
+<td>Joy, bright spark of the gods</td>
+</tr>
+<tr>
+<td>Alle Menschen werden Brüder</td>
+<td>All people become brothers</td>
+</tr>
+<tr>
+<td>Seid umschlungen, Millionen!</td>
+<td>Be embraced, you millions!</td>
+</tr>
+<tr>
+<td>Über'm Sternenzelt muss ein lieber Vater wohnen</td>
+<td>Above the stars a loving Father must live</td>
+</tr>
+</tbody>
+</table>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="journey">
+  <h2>The Emotional Arc of the Program</h2>
+<p>One way to hear it, not a story Beethoven published:</p>
+<table>
+<thead>
+<tr>
+<th>Movement</th>
+<th>Character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>I. Allegro</strong></td>
+<td>Conflict, a world from nothing</td>
+</tr>
+<tr>
+<td><strong>II. Scherzo</strong></td>
+<td>Fierce, restless energy</td>
+</tr>
+<tr>
+<td><strong>III. Adagio</strong></td>
+<td>Consolation, beautiful but private</td>
+</tr>
+<tr>
+<td><strong>IV. Finale</strong></td>
+<td>Shared joy, unbridled triumph</td>
+</tr>
+</tbody>
+</table>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="connections">
+  <h2>Musical Connections</h2>
+<h3>The finale and the first three movements</h3>
+<p>The finale opens by quoting each earlier movement and turning it down. Beethoven's sketches suggest he tried out words for those rejections, though none reached the score. Hearing the quotes go by is much easier if you have the three openings in your ear.</p>
+<h3>A symphony inside the symphony</h3>
+<p>The pianist and writer Charles Rosen described the finale as having its own four parts: variations on the Joy tune, a march-style scherzo, a slow section at "Seid umschlungen," and a fugal ending.</p>
+<h3>Everything that came after</h3>
+<p>For many later symphonists the Ninth was the measuring stick. Brahms's First took him decades, and its big finale tune openly nods to the Joy theme.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="final-thoughts">
+  <h2>Final Thoughts</h2>
+<p>It starts with two notes that can't decide what they are and ends with a hall full of people who have entirely made up their minds. On the second-to-last night of the year, that's a good direction to be heading. When the orchestra takes off alone for the last few seconds, let it carry you all the way home.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+</main>
+
+<footer>
+  <a class="back" href="../">← All companions</a>
+</footer>
+
+<script>
+  // Highlight the current section in the sticky bar.
+  var links = {};
+  document.querySelectorAll('nav.bar a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        Object.values(links).forEach(function (a) { a.classList.remove('on'); });
+        var a = links[e.target.id];
+        if (a) { a.classList.add('on'); a.scrollIntoView({ inline: 'center', block: 'nearest' }); }
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+  // Remember checklist ticks on this device (best effort).
+  var boxes = document.querySelectorAll('input[type=checkbox]');
+  var key = 'cb:' + location.pathname;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  boxes.forEach(function (b, i) {
+    if (saved[i]) b.checked = true;
+    b.addEventListener('change', function () {
+      saved[i] = b.checked;
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+</script>
+</body>
+</html>
