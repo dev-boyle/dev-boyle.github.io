@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beethoven: Symphony No. 9 "Choral" — Listening Guide</title>
+<style>
+  :root {
+    --bg: #faf7f2; --ink: #26231f; --muted: #6b645b; --accent: #2f6b4f;
+    --accent-soft: #e4efe8; --rule: #ddd5c8; --card: #fff; --warn: #fff4d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17191a; --ink: #ece8e0; --muted: #a39d92; --accent: #7fc4a0;
+            --accent-soft: #22302a; --rule: #34383a; --card: #1f2224; --warn: #3a3320; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 19px/1.65 Georgia, "Iowan Old Style", serif;
+         padding-bottom: env(safe-area-inset-bottom); }
+  header { padding: 2.5rem 1.25rem 1.25rem; max-width: 46rem; margin: 0 auto; }
+  .back { display: inline-block; font: 600 .95rem -apple-system, system-ui, sans-serif; color: var(--accent);
+          text-decoration: none; padding: .7rem 0; min-height: 44px; }
+  header .kicker { font: 600 .8rem/1 -apple-system, system-ui, sans-serif; letter-spacing: .12em;
+                   text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: .5rem 0 .4rem; }
+  .sub { color: var(--muted); margin: 0; }
+
+  /* Sticky tap-to-navigate bar */
+  nav.bar { position: sticky; top: 0; z-index: 10; background: var(--bg);
+            border-bottom: 1px solid var(--rule); padding-top: env(safe-area-inset-top); }
+  nav.bar .chips { display: flex; gap: .5rem; overflow-x: auto; padding: .6rem 1.25rem;
+                   max-width: 46rem; margin: 0 auto; -webkit-overflow-scrolling: touch; }
+  nav.bar a { flex: none; font: 600 .95rem/1 -apple-system, system-ui, sans-serif; text-decoration: none;
+              color: var(--ink); background: var(--card); border: 1px solid var(--rule);
+              padding: .8rem 1rem; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center; }
+  nav.bar a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  main { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+  section { padding-top: 2rem; scroll-margin-top: 4.6rem; }
+  h2 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 .25rem; }
+  .meta { font: .9rem/1.5 -apple-system, system-ui, sans-serif; color: var(--muted); margin: 0 0 1rem; }
+  h3 { font: 700 .85rem/1 -apple-system, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+       color: var(--accent); margin: 1.6rem 0 .5rem; }
+
+  .listen { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 1.25rem; }
+  .listen a { font: 600 1rem/1 -apple-system, system-ui, sans-serif; text-decoration: none; color: #fff;
+              background: var(--accent); padding: .9rem 1.1rem; border-radius: 12px; min-height: 44px;
+              display: inline-flex; align-items: center; gap: .4rem; }
+  .listen a.alt { background: var(--accent-soft); color: var(--accent); }
+
+  ul.map { list-style: none; padding: 0; margin: 0; border-left: 3px solid var(--accent-soft); }
+  ul.map li { padding: .35rem 0 .35rem 1rem; }
+  ul.map b { font-family: -apple-system, system-ui, sans-serif; font-size: .9rem; color: var(--accent); }
+
+  figure.score { margin: 1.25rem 0; background: var(--card); border: 1px solid var(--rule);
+                 border-radius: 12px; padding: .75rem; }
+  figure.score img { width: 100%; height: auto; display: block; background: #fff; border-radius: 6px; }
+  figure.score .slot { display: none; padding: 1.1rem; background: var(--warn); border-radius: 6px;
+                       font: .9rem/1.5 -apple-system, system-ui, sans-serif; }
+  figure.score.missing img { display: none; }
+  figure.score.missing .slot { display: block; }
+  figcaption { font: .9rem/1.5 -apple-system, system-ui, sans-serif; color: var(--muted); margin-top: .6rem; }
+
+  .callout { background: var(--accent-soft); border-radius: 12px; padding: .9rem 1.1rem; margin: 1.25rem 0;
+             font-size: .98rem; }
+  table { width: 100%; border-collapse: collapse; font: .95rem/1.45 -apple-system, system-ui, sans-serif; }
+  th, td { text-align: left; padding: .6rem .4rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td a { color: var(--accent); font-weight: 600; }
+  footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 3rem; color: var(--muted);
+           font: .85rem/1.5 -apple-system, system-ui, sans-serif; }
+  .top { display: inline-block; margin-top: 1.25rem; font: 600 .9rem -apple-system, system-ui, sans-serif;
+         color: var(--accent); text-decoration: none; padding: .6rem 0; }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <a class="back" href="../">← All guides</a>
+  <div class="kicker">Beethoven, Ludwig van</div>
+  <h1>Symphony No.&nbsp;9 in D minor, Op.&nbsp;125 "Choral"</h1>
+  <p class="sub">Premiered 7 May 1824, Vienna · four movements · about 70 minutes</p>
+</header>
+
+<nav class="bar" aria-label="Guide outline">
+  <div class="chips">
+    <a href="#intro">Intro</a>
+    <a href="#m1">1 · Allegro</a>
+    <a href="#m2">2 · Scherzo</a>
+    <a href="#m3">3 · Adagio</a>
+    <a href="#m4">4 · Finale</a>
+    <a href="#m4a">4a · Search</a>
+    <a href="#m4b">4b · The tune</a>
+    <a href="#m4c">4c · Voices</a>
+    <a href="#m4d">4d · March</a>
+    <a href="#m4e">4e · Embrace</a>
+    <a href="#m4f">4f · Fugue</a>
+    <a href="#m4g">4g · Soloists</a>
+    <a href="#m4h">4h · Finish</a>
+    <a href="#recordings">Recordings</a>
+  </div>
+</nav>
+
+<main>
+<section id="intro">
+  <h2>Introduction</h2>
+  <p class="meta">A symphony that searches for three movements, then finds what it wants and starts to sing.</p>
+  <p>The Philharmonic Society of London asked Beethoven for this symphony, but Vienna heard it first, on 7 May 1824, at the Kärntnertor theatre. The same concert included his overture <i>The Consecration of the House</i> and three sections of the <i>Missa solemnis</i>. Michael Umlauf conducted while Beethoven, by then deaf, stood beside him. As the story is usually told, the contralto Caroline Unger had to turn him round so that he could see the applause. The score is dedicated to King Friedrich Wilhelm III of Prussia.</p>
+  <p>The words come from Friedrich Schiller's poem <i>An die Freude</i> ("To Joy") of 1785, which Beethoven had thought about setting since he was a young man. He chose and rearranged the lines, and added a short opening of his own.</p>
+  <p>It cast a long shadow. The conductor Michael Lewanski notes how hard later composers found it to follow, Brahms among them.</p>
+  <p>Three things to carry into every movement:</p>
+  <ul>
+    <li><b>Things grow from scraps.</b> The first movement assembles its theme out of a faint hum. The scherzo builds a whole crowd from one falling octave. The finale hunts for its tune before it has one.</li>
+    <li><b>D minor to D major.</b> The symphony starts dark and unsettled and ends bright and headlong. The slow movement, in B-flat, is the long rest in between.</li>
+    <li><b>The order is unusual.</b> The fast, dance-like scherzo comes second and the slow movement third. That leaves the calmest music right before the loudest.</li>
+  </ul>
+  <h3>What it might mean</h3>
+  <p>Beethoven never published a story for this symphony, and the first three movements have no words. Take what follows as one suggestion, a thread to hold while you listen.</p>
+  <ul>
+    <li><b>First movement: conflict, with a world forming out of nothing.</b> Out of a hum that is neither major nor minor comes something huge and stern. It keeps struggling and never wins its way to peace: the movement ends with the theme hammered out, grim as ever. Michael Lewanski likens this opening movement to a creation, and the finale to a last judgment.</li>
+    <li><b>Scherzo: fierce, restless energy.</b> The falling-octave knock will not leave anyone alone, and voices pile in as if a crowd were gathering. The trio offers a glimpse of simple, sunny life, but it does not last.</li>
+    <li><b>Adagio: consolation, beautiful but private.</b> Here is calm, tenderness and time to reflect. It can feel like one person's inner world. The two loud fanfares near the end might be heard as the outside world calling.</li>
+    <li><b>Finale: a joy that everyone shares, which the other three could not provide.</b> The music recalls each earlier movement and turns it down. A plain tune starts alone in the low strings and gathers more and more people, until words about all humanity can be sung to it. The end is unbridled joy and triumph.</li>
+  </ul>
+  <p>There are clues that Beethoven thought along these lines. His sketches suggest he tried out words for the rejections; in one English version, the first movement is dismissed with "No, this would remind us too much of our despair." Those words never reached the score.</p>
+  <p>Others have gone further. In 1846 Richard Wagner wrote a program matching the symphony to lines from Goethe's <i>Faust</i>, and heard the first movement as a soul fighting for joy against a hostile power. You do not need to agree with any of it. If the music tells you something else, trust your ears.</p>
+  <h3>The sound</h3>
+  <p>This is a much bigger group than Beethoven used in most of his symphonies, but it does not all play at once. There are pairs of flutes, oboes, clarinets and bassoons, <b>four horns</b>, two trumpets, timpani and strings. <b>Three trombones</b> appear only in the middle of the scherzo and in the finale. The finale also adds a <b>piccolo</b> (a small, very high flute), a <b>contrabassoon</b> (an octave below the bassoon), <b>triangle, cymbals and bass drum</b>, four solo singers (soprano, alto, tenor, baritone) and a chorus.</p>
+  <p>Watch the timpani. In the scherzo they are tuned to two Fs an octave apart, an unusual setting, so they can play the movement's falling-octave figure as if they were a melody instrument. The horns change their crooks (extra lengths of tubing that set their key) between movements, and in the slow movement one of them gets a real solo.</p>
+  <div class="callout"><b>Hearing it all in one go:</b> a storm that builds itself from nothing; a driving scherzo with a sunny middle; a long, slow song; then a finale of nearly twenty-five minutes: a crash, a search, a simple tune, and gradually everyone joins in. The first singer does not open his mouth until you are about 50 minutes in.</div>
+  <div class="listen">
+    <a href="https://classical.music.apple.com/us/album/1495163447" target="_blank" rel="noopener">▶ Whole symphony on Apple Music Classical</a>
+  </div>
+  <p class="meta">The listen buttons play Andris Nelsons with the Vienna Philharmonic (2019). This album splits the finale into eight tracks, which match parts 4a to 4h below. The table at the end has other recordings.</p>
+</section>
+
+<section id="m1">
+  <h2>1. Allegro ma non troppo, un poco maestoso</h2>
+  <p class="meta">D minor · 2/4 · sonata form · 547 bars ("fast, but not too fast, and a little majestic")</p>
+  <div class="listen">
+    <a href="https://classical.music.apple.com/us/album/1495163447?i=1495163449" target="_blank" rel="noopener">▶ Listen: 1st movement</a>
+  </div>
+
+  <h3>Listening map</h3>
+  <ul class="map">
+    <li><b>OUT OF THE MIST</b> Horns, second violins and cellos hum just two notes, A and E. With no third note you cannot tell if the music is major or minor. The first violins drop little two-note sparks into it.</li>
+    <li><b>THE THEME (bar 17)</b> The sparks crowd together, the volume swells, and the whole orchestra hammers out the main theme, falling through a D minor chord in jagged rhythm.</li>
+    <li><b>START AGAIN (about bar 35)</b> The hum returns, and builds to the theme a second time, now pulling away towards B-flat.</li>
+    <li><b>SECOND GROUP (about bar 80)</b> In B-flat major the woodwinds pass gentler phrases between them. It is less one big second tune than a string of short ideas, and calm never lasts long.</li>
+    <li><b>DEVELOPMENT (about bar 160)</b> The opening hum comes back, as if the piece were starting over. Fragments of the theme are then worked through several keys. From about bar 218 the strings chase each other in a dense fugato (voices entering one after another with the same idea).</li>
+    <li><b>RETURN (bar 301)</b> The great shock of the movement. The opening hum comes back, but now fortissimo, over a long timpani roll, and in D major. It sounds anything but cheerful.</li>
+    <li><b>CODA (bar 427)</b> A long final chapter that keeps developing, with some lovely quiet playing for winds and horn.</li>
+    <li><b>SLOW MARCH (bar 513)</b> Low strings and bassoons begin a creeping figure that slides by half-steps, over and over, and the violins soon join. Winds add a slow, funereal line above it. It swells to a last, bare statement of the theme by everyone together.</li>
+  </ul>
+
+  <figure class="score" id="fig-m1-open">
+    <img src="img/m1-open.png" alt="Score excerpt: the opening bars of the first movement" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 1, opening bars. Save as <code>img/m1-open.png</code>.</div>
+    <figcaption>The opening: held horn notes, a murmur in second violins and cellos, and the first violins' falling sparks, marked sotto voce (in an undertone).</figcaption>
+  </figure>
+
+  <figure class="score" id="fig-m1-theme">
+    <img src="img/m1-theme.png" alt="Score excerpt: the main theme played by the whole orchestra at bar 17" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 1, bar 17. Save as <code>img/m1-theme.png</code>.</div>
+    <figcaption>The main theme arrives (bar 17). Look down the page: nearly every instrument has the same jagged shape.</figcaption>
+  </figure>
+
+  <figure class="score" id="fig-m1-coda">
+    <img src="img/m1-coda.png" alt="Score excerpt: the creeping string figure near the end of the first movement" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 1, bar 517. Save as <code>img/m1-coda.png</code>.</div>
+    <figcaption>Near the end (from bar 517 here). The strings creep up and down by half-steps while the winds play the slow march above.</figcaption>
+  </figure>
+
+  <h3>What to listen for</h3>
+  <p>Compare the very beginning with bar 301. It is the same idea, once as a whisper you have to lean in for and once as a blow. If you only catch one thing in this movement, catch that.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="m2">
+  <h2>2. Molto vivace – Presto</h2>
+  <p class="meta">D minor, trio in D major · 3/4, trio in 2/2 · scherzo and trio, with the scherzo itself built like a small sonata form ("very lively")</p>
+  <div class="listen">
+    <a href="https://classical.music.apple.com/us/album/1495163447?i=1495163453" target="_blank" rel="noopener">▶ Listen: 2nd movement</a>
+  </div>
+
+  <h3>Listening map</h3>
+  <ul class="map">
+    <li><b>THE KNOCK</b> A falling octave in the strings, again on a new note, then by the timpani alone, then everyone. This dotted, three-note figure drives the whole scherzo.</li>
+    <li><b>FUGATO (bar 9)</b> The second violins start a skittering tune, very softly. Violas, cellos, first violins and basses pile in one after another, and the crowd grows.</li>
+    <li><b>SECOND THEME (bar 93)</b> The winds and horns burst out with a broader, swinging tune while the strings keep hammering the rhythm.</li>
+    <li><b>THREE-BAR BEAT (bar 177)</b> The score says "ritmo di tre battute": feel the bars in groups of three instead of four. It trips the music forward.</li>
+    <li><b>TIMPANI BREAK IN (from about bar 195)</b> The timpani interrupt on their own with the octave figure, like someone banging on the door.</li>
+    <li><b>TRIO (about bar 412)</b> The music speeds up and tips into D major and two beats in a bar. Oboes and clarinets sing a simple, round tune over a chattering bassoon. The trombones make their first appearance in the symphony.</li>
+    <li><b>SCHERZO AGAIN</b> The whole fast section returns.</li>
+    <li><b>THE FAKE-OUT</b> The trio starts up once more, is cut off, and a few loud bars slam the door.</li>
+  </ul>
+
+  <figure class="score" id="fig-m2-open">
+    <img src="img/m2-open.png" alt="Score excerpt: the opening of the scherzo with the timpani solo and the start of the fugato" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 2, opening bars. Save as <code>img/m2-open.png</code>.</div>
+    <figcaption>The opening knocks. Find the timpani playing by themselves in the fifth bar, then the second violins starting the fugato, marked pp.</figcaption>
+  </figure>
+
+  <figure class="score" id="fig-m2-trio">
+    <img src="img/m2-trio.png" alt="Score excerpt: the trio tune in oboes and clarinets with bassoon beneath" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 2, the trio. Save as <code>img/m2-trio.png</code>.</div>
+    <figcaption>Early in the trio: oboes and clarinets hold the tune, the bassoon runs below, and after the repeat signs the strings join from the bottom up. (This edition counts the bars of this movement differently, so ignore the printed number.)</figcaption>
+  </figure>
+
+  <h3>What to listen for</h3>
+  <p>Follow the three-note knock. It is in the theme, in the accompaniment and in the timpani. When the trio arrives, notice how much relief comes simply from a smooth tune with no knocking in it.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="m3">
+  <h2>3. Adagio molto e cantabile</h2>
+  <p class="meta">B-flat major · mostly 4/4 · two themes that take turns, with variations on the first ("very slow and singing")</p>
+  <div class="listen">
+    <a href="https://classical.music.apple.com/us/album/1495163447?i=1495163454" target="_blank" rel="noopener">▶ Listen: 3rd movement</a>
+  </div>
+
+  <h3>Listening map</h3>
+  <ul class="map">
+    <li><b>FIRST THEME (bar 3)</b> After two bars of soft winds, the first violins sing a broad, quiet tune, marked "mezza voce" (half voice). The winds echo the ends of its phrases.</li>
+    <li><b>SECOND THEME (bar 25)</b> The key lifts to D major and the beat changes to three. Second violins and violas carry a warmer, more flowing tune.</li>
+    <li><b>VARIATION 1 (bar 43)</b> Back to the first theme. The first violins now decorate it with running notes.</li>
+    <li><b>SECOND THEME AGAIN (bar 65)</b> This time in G major, handed to the woodwinds.</li>
+    <li><b>WINDS AT NIGHT (bar 83)</b> In E-flat, clarinets, bassoons and the fourth horn muse on the first theme over plucked strings. Around bar 96 the horn climbs a long, exposed scale.</li>
+    <li><b>VARIATION 2 (bar 99)</b> The metre turns to a rocking 12/8 and the first violins weave a continuous ribbon of notes around the tune.</li>
+    <li><b>TWO FANFARES (bars 121 and 131)</b> The full orchestra suddenly calls out, loud and dotted, with trumpets and timpani. Each time the music sinks back.</li>
+    <li><b>CODA</b> Winds and violins trade soft figures until the movement settles to rest (bar 157).</li>
+  </ul>
+
+  <figure class="score" id="fig-m3-theme">
+    <img src="img/m3-theme.png" alt="Score excerpt: the opening of the slow movement" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 3, opening bars. Save as <code>img/m3-theme.png</code>.</div>
+    <figcaption>The opening: clarinets and bassoons first, then the violins' theme, marked mezza voce.</figcaption>
+  </figure>
+
+  <figure class="score" id="fig-m3-andante">
+    <img src="img/m3-andante.png" alt="Score excerpt: the change to the Andante moderato in D major" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 3, bar 25. Save as <code>img/m3-andante.png</code>.</div>
+    <figcaption>The first change of scene. At the double bar the key and beat change, and second violins and violas are marked "espressivo".</figcaption>
+  </figure>
+
+  <figure class="score" id="fig-m3-horn">
+    <img src="img/m3-horn.png" alt="Score excerpt: clarinets, bassoons and horns around bar 94 with the fourth horn scale" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 3, bar 94. Save as <code>img/m3-horn.png</code>.</div>
+    <figcaption>Winds and horns only (from bar 94). The long run of small notes on the "Cor 3-4" line is the horn solo.</figcaption>
+  </figure>
+
+  <h3>What to listen for</h3>
+  <p>The tune does not change much; what surrounds it does. Let the first violins' decorations float and listen underneath for the original melody, moving at its own slow pace. No trombones play anywhere in this movement.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="m4">
+  <h2>4. The Finale</h2>
+  <p class="meta">D minor to D major · changing tempos and metres · 940 bars · about 25 minutes</p>
+  <p>The finale is too big for one map, so it is split here into eight parts that match the tracks of the Nelsons recording. It helps to hear it as a set of variations on one tune, with big detours.</p>
+  <p>The pianist and writer Charles Rosen suggested another way in: a symphony inside the symphony, with its own four movements and no breaks. Very roughly, parts <b>4a–4c</b> are its first movement, <b>4d</b> its scherzo (in march time), <b>4e</b> its slow movement, and <b>4f–4h</b> its finale.</p>
+  <div class="callout"><b>About bar numbers:</b> the text here counts straight through from 1 to 940, as most editions do. The pictured score restarts its numbering at several new sections, so a number printed inside a finale excerpt may be different.</div>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="m4a">
+  <h2>4a. The search</h2>
+  <p class="meta">Presto · D minor · 3/4 · bars 1–91</p>
+  <div class="listen">
+    <a href="https://classical.music.apple.com/us/album/1495163447?i=1495163455" target="_blank" rel="noopener">▶ Listen: 4a</a>
+  </div>
+
+  <h3>Listening map</h3>
+  <ul class="map">
+    <li><b>THE CRASH</b> Winds, brass and timpani explode with a harsh, clashing chord. The calm of the slow movement is gone in a second.</li>
+    <li><b>CELLOS SPEAK (bar 9)</b> Cellos and basses answer alone, in a free line that sounds like someone talking. Beethoven asks for it in the manner of a recitative (sung speech), but in time.</li>
+    <li><b>NOT THAT (bar 30)</b> The hum from the first movement returns. The low strings cut it off.</li>
+    <li><b>NOR THAT (bar 48)</b> A snatch of the scherzo. Rejected.</li>
+    <li><b>NOR THAT (bar 63)</b> Two bars or so of the slow movement, dismissed more tenderly.</li>
+    <li><b>WHAT ABOUT THIS? (bar 77)</b> The woodwinds try out the first notes of a new tune. The cellos and basses agree at once, and close the discussion.</li>
+  </ul>
+
+  <figure class="score" id="fig-m4a-recit">
+    <img src="img/m4a-recit.png" alt="Score excerpt: the cello and bass recitative" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 4, bar 9. Save as <code>img/m4a-recit.png</code>.</div>
+    <figcaption>The cellos and basses "talk" while everyone else rests. Beethoven's instruction, in French, is printed underneath.</figcaption>
+  </figure>
+
+  <h3>What to listen for</h3>
+  <p>Treat it as a conversation. Each earlier movement makes a suggestion, and the low strings reply. You can almost supply the words.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="m4b">
+  <h2>4b. The tune is born</h2>
+  <p class="meta">Allegro assai · D major · 4/4 · bars 92–207 · theme and variations</p>
+  <div class="listen">
+    <a href="https://classical.music.apple.com/us/album/1495163447?i=1495163456" target="_blank" rel="noopener">▶ Listen: 4b</a>
+  </div>
+
+  <h3>Listening map</h3>
+  <ul class="map">
+    <li><b>ALONE (bar 92)</b> Cellos and basses play the "Joy" tune by themselves, very quietly. No harmony, no decoration.</li>
+    <li><b>A FRIEND JOINS (bar 116)</b> Violas and cellos take the tune, and a bassoon wanders alongside with a line of its own.</li>
+    <li><b>VIOLINS (bar 140)</b> The violins take over and the texture grows fuller.</li>
+    <li><b>EVERYONE (bar 164)</b> Winds, brass and timpani blaze out the tune as a march. It then runs on, and begins to come apart.</li>
+  </ul>
+
+  <figure class="score" id="fig-m4b-theme">
+    <img src="img/m4b-theme.png" alt="Score excerpt: the joy theme in cellos and basses and its first variation" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 4, bar 92. Save as <code>img/m4b-theme.png</code>.</div>
+    <figcaption>The end of the recitative, then the tune in bare cellos and basses (after the double bar). In the bottom block violas and cellos share the tune while a bassoon joins.</figcaption>
+  </figure>
+
+  <h3>What to listen for</h3>
+  <p>The tune moves almost entirely by step, like something anyone could hum. That plainness is the point: it has room to become a march, a fugue and a hymn.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="m4c">
+  <h2>4c. The voices arrive</h2>
+  <p class="meta">Presto, then Allegro assai · D minor to D major · bars 208–330</p>
+  <div class="listen">
+    <a href="https://classical.music.apple.com/us/album/1495163447?i=1495163457" target="_blank" rel="noopener">▶ Listen: 4c</a>
+  </div>
+
+  <h3>Listening map</h3>
+  <ul class="map">
+    <li><b>CRASH AGAIN (bar 208)</b> The opening blast returns, even harsher.</li>
+    <li><b>"O FRIENDS" (bar 216)</b> The baritone stands and sings the first words of the symphony. They are Beethoven's, not Schiller's: enough of these sounds, let us have happier ones.</li>
+    <li><b>JOY (bar 237)</b> He calls "Freude!" and the basses of the chorus shout it back. Then he sings the tune, with oboe and clarinet curling around him.</li>
+    <li><b>THE QUARTET</b> The chorus joins, then the four soloists take a more decorated verse, and the chorus repeats its end.</li>
+    <li><b>BEFORE GOD (bars 321–330)</b> The chorus reaches the cherub standing before God, repeats "before God" at full power, and holds an unexpected chord.</li>
+  </ul>
+
+  <figure class="score" id="fig-m4c-recit">
+    <img src="img/m4c-recit.png" alt="Score excerpt: the baritone recitative O Freunde" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 4, bar 216. Save as <code>img/m4c-recit.png</code>.</div>
+    <figcaption>The baritone's first words (the "Brt. Solo" line), echoing the gestures the cellos made earlier.</figcaption>
+  </figure>
+
+  <h3>What they are singing</h3>
+  <table>
+    <tr><th>German</th><th>In plain English</th></tr>
+    <tr><td lang="de">O Freunde, nicht diese Töne!</td><td>Friends, not these sounds!</td></tr>
+    <tr><td lang="de">Freude, schöner Götterfunken, Tochter aus Elysium</td><td>Joy, bright spark of the gods, daughter of paradise</td></tr>
+    <tr><td lang="de">Alle Menschen werden Brüder</td><td>All people become brothers</td></tr>
+    <tr><td lang="de">Und der Cherub steht vor Gott</td><td>And the cherub stands before God</td></tr>
+  </table>
+
+  <h3>What to listen for</h3>
+  <p>The baritone sings phrases much like the ones the cellos "spoke" in 4a. Now you learn what they were saying.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="m4d">
+  <h2>4d. March, battle and homecoming</h2>
+  <p class="meta">Allegro assai vivace, alla marcia · B-flat major, ending in D · 6/8 · bars 331–594</p>
+  <div class="listen">
+    <a href="https://classical.music.apple.com/us/album/1495163447?i=1495163460" target="_blank" rel="noopener">▶ Listen: 4d</a>
+  </div>
+
+  <h3>Listening map</h3>
+  <ul class="map">
+    <li><b>FAR OFF (bar 331)</b> After that enormous chord: a grunt from bass drum, bassoons and contrabassoon, off the beat. Triangle, cymbals and piccolo soon join. This was the "Turkish" band style Viennese audiences knew.</li>
+    <li><b>THE HERO (about bar 375)</b> The tenor sings a swaggering version of the tune: run your course as gladly as the suns fly across the sky. The men of the chorus join him.</li>
+    <li><b>NO VOICES (bar 431)</b> The orchestra plunges into a fierce fugato, one of the most strenuous passages in the piece.</li>
+    <li><b>WAITING</b> The storm thins to repeated notes in the horns, and everyone seems to be listening for something.</li>
+    <li><b>JOY, ALL TOGETHER (bar 543)</b> The full chorus breaks in with the first verse in D major, over racing strings. This is the version most people carry out of the hall.</li>
+  </ul>
+
+  <figure class="score" id="fig-m4d-march">
+    <img src="img/m4d-march.png" alt="Score excerpt: the start of the Alla marcia with bass drum and contrabassoon" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 4, bar 331. Save as <code>img/m4d-march.png</code>.</div>
+    <figcaption>The march starts with almost nothing: bassoons, contrabassoon and bass drum, pp. The percussion lines are at the bottom.</figcaption>
+  </figure>
+
+  <h3>What they are singing</h3>
+  <table>
+    <tr><th>German</th><th>In plain English</th></tr>
+    <tr><td lang="de">Froh, wie seine Sonnen fliegen</td><td>Gladly, as his suns fly</td></tr>
+    <tr><td lang="de">Laufet, Brüder, eure Bahn, freudig wie ein Held zum Siegen</td><td>Run your course, brothers, joyfully, like a hero to victory</td></tr>
+  </table>
+
+  <h3>What to listen for</h3>
+  <p>The contrast is deliberately rude: from "God" to a village band. Then listen for how long the horns make you wait before the chorus returns.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="m4e">
+  <h2>4e. "Be embraced, you millions"</h2>
+  <p class="meta">Andante maestoso, then Adagio ma non troppo, ma divoto · G major and beyond · 3/2 · bars 595–654</p>
+  <div class="listen">
+    <a href="https://classical.music.apple.com/us/album/1495163447?i=1495163463" target="_blank" rel="noopener">▶ Listen: 4e</a>
+  </div>
+
+  <h3>Listening map</h3>
+  <ul class="map">
+    <li><b>A NEW THEME (bar 595)</b> Tenors and basses, doubled by bass trombone and low strings, declaim a broad new melody. The whole chorus answers.</li>
+    <li><b>A FATHER ABOVE</b> The men lead again with the next line, about brothers and a loving father beyond the stars.</li>
+    <li><b>KNEELING (bar 627)</b> Slower and "devout". The violins drop out, and flutes, clarinets, bassoons, divided violas and cellos give a soft, organ-like glow.</li>
+    <li><b>ABOVE THE STARS</b> The music hovers high and hushed, as if looking up.</li>
+  </ul>
+
+  <figure class="score" id="fig-m4e-seid">
+    <img src="img/m4e-seid.png" alt="Score excerpt: the Seid umschlungen theme in tenors, basses and trombone" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 4, bar 595. Save as <code>img/m4e-seid.png</code>.</div>
+    <figcaption>The new theme (selected lines only): bass trombone, tenors, basses, cellos and double basses all moving together.</figcaption>
+  </figure>
+
+  <h3>What they are singing</h3>
+  <table>
+    <tr><th>German</th><th>In plain English</th></tr>
+    <tr><td lang="de">Seid umschlungen, Millionen! Diesen Kuss der ganzen Welt!</td><td>Be embraced, you millions! This kiss is for the whole world!</td></tr>
+    <tr><td lang="de">Brüder, über'm Sternenzelt muss ein lieber Vater wohnen</td><td>Brothers, above the canopy of stars a loving Father must live</td></tr>
+    <tr><td lang="de">Ihr stürzt nieder, Millionen? Ahnest du den Schöpfer, Welt?</td><td>Do you fall to your knees, you millions? World, do you sense your maker?</td></tr>
+    <tr><td lang="de">Such' ihn über'm Sternenzelt!</td><td>Look for him above the stars!</td></tr>
+  </table>
+
+  <h3>What to listen for</h3>
+  <p>This is the still centre of the finale. The sound turns ancient and church-like, and the trombones, silent through most of the symphony, matter here.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="m4f">
+  <h2>4f. The two tunes together</h2>
+  <p class="meta">Allegro energico, sempre ben marcato · D major · 6/4 · bars 655–762 · double fugue</p>
+  <div class="listen">
+    <a href="https://classical.music.apple.com/us/album/1495163447?i=1495163464" target="_blank" rel="noopener">▶ Listen: 4f</a>
+  </div>
+
+  <h3>Listening map</h3>
+  <ul class="map">
+    <li><b>BOTH AT ONCE (bar 655)</b> Sopranos sing the "Joy" tune, in a swinging new rhythm, while altos sing "Be embraced". The other voices pick up the two ideas in turn. That is a double fugue: two subjects worked together.</li>
+    <li><b>THE HIGH NOTE (about bar 720)</b> The sopranos hold one high note on "Welt" (world) for bar after bar while the others move beneath.</li>
+    <li><b>A QUIET QUESTION (about bar 730)</b> The crowd falls silent. The basses, then the others, ask again whether the world senses its maker, and point above the stars.</li>
+  </ul>
+
+  <figure class="score" id="fig-m4f-fugue">
+    <img src="img/m4f-fugue.png" alt="Score excerpt: sopranos and altos singing two different themes at once" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 4, bar 655. Save as <code>img/m4f-fugue.png</code>.</div>
+    <figcaption>Two tunes, two texts: sopranos have "Joy", altos have "Be embraced".</figcaption>
+  </figure>
+
+  <h3>What to listen for</h3>
+  <p>Pick one voice part and follow its words, then replay and follow the other. On a second hearing the tangle turns into two tunes you already know.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="m4g">
+  <h2>4g. The soloists return</h2>
+  <p class="meta">Allegro ma non tanto, then Poco adagio · D major · 2/2 · bars 763–842</p>
+  <div class="listen">
+    <a href="https://classical.music.apple.com/us/album/1495163447?i=1495163646" target="_blank" rel="noopener">▶ Listen: 4g</a>
+  </div>
+
+  <h3>Listening map</h3>
+  <ul class="map">
+    <li><b>TIPTOE (bar 763)</b> Strings start a quick, hushed figure, and the four soloists bounce back in with "Joy, daughter of paradise", chasing one another.</li>
+    <li><b>THE CHORUS CATCHES ON</b> The chorus joins on "all people become brothers", with sudden slowings on the words about your gentle wing.</li>
+    <li><b>LAST LOOK AT EACH OTHER (bar 832)</b> The music slows and the soloists wind through a tender, difficult passage, ending far from home, in B major.</li>
+  </ul>
+
+  <figure class="score" id="fig-m4g-soloists">
+    <img src="img/m4g-soloists.png" alt="Score excerpt: quiet strings and the entry of the solo voices" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 4, bar 763. Save as <code>img/m4g-soloists.png</code>.</div>
+    <figcaption>Quiet running strings, then tenor and baritone soloists enter at the bottom of the excerpt.</figcaption>
+  </figure>
+
+  <h3>What they are singing</h3>
+  <table>
+    <tr><th>German</th><th>In plain English</th></tr>
+    <tr><td lang="de">Deine Zauber binden wieder, was die Mode streng geteilt</td><td>Your magic joins again what custom has sternly divided</td></tr>
+    <tr><td lang="de">Wo dein sanfter Flügel weilt</td><td>Where your gentle wing rests</td></tr>
+  </table>
+
+  <h3>What to listen for</h3>
+  <p>This is the last time you hear the four soloists. Their last slow passage is a real test for the singers, and the soprano floats up high right at the end.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="m4h">
+  <h2>4h. The race to the end</h2>
+  <p class="meta">Poco allegro, stringendo, then Prestissimo · D major · bars 843–940</p>
+  <div class="listen">
+    <a href="https://classical.music.apple.com/us/album/1495163447?i=1495163647" target="_blank" rel="noopener">▶ Listen: 4h</a>
+  </div>
+
+  <h3>Listening map</h3>
+  <ul class="map">
+    <li><b>GATHERING SPEED (bar 843)</b> The orchestra creeps in and accelerates ("stringendo").</li>
+    <li><b>PRESTISSIMO (bar 851)</b> As fast as possible. The chorus races through "Be embraced", with the whole percussion band back.</li>
+    <li><b>ONE DEEP BREATH (bar 916)</b> Everything broadens for four bars as the chorus sings "daughter of paradise, Joy, bright spark of the gods".</li>
+    <li><b>OVER THE LINE (bar 920)</b> The orchestra alone takes off again at full tilt, and stops on a single blow.</li>
+  </ul>
+
+  <figure class="score" id="fig-m4h-prestissimo">
+    <img src="img/m4h-prestissimo.png" alt="Score excerpt: the chorus entering at the Prestissimo" loading="lazy">
+    <div class="slot"><b>Score excerpt goes here:</b> Movement 4, bar 851. Save as <code>img/m4h-prestissimo.png</code>.</div>
+    <figcaption>The Prestissimo: low strings lead in, and the chorus enters with "Be embraced", now at a sprint.</figcaption>
+  </figure>
+
+  <h3>What to listen for</h3>
+  <p>The "embrace" theme that sounded so solemn in 4e is now a sprint. Let the Maestoso surprise you: it is the last moment anyone slows down.</p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+<section id="recordings">
+  <h2>Recommended recordings</h2>
+  <p class="meta">Tap a link to open that album in Apple Music Classical.</p>
+  <table>
+    <tr><th>Conductor · Orchestra</th><th>Character</th></tr>
+    <tr><td><a href="https://classical.music.apple.com/us/album/1495163447" target="_blank" rel="noopener">Andris Nelsons · Vienna Philharmonic (2019)</a></td><td>Modern sound, warm and unhurried. The finale is split into eight tracks.</td></tr>
+    <tr><td><a href="https://classical.music.apple.com/us/album/1575697279" target="_blank" rel="noopener">Herbert von Karajan · Berlin Philharmonic (1962)</a></td><td>A classic: sleek, powerful and tightly drilled.</td></tr>
+    <tr><td><a href="https://classical.music.apple.com/us/album/726253474" target="_blank" rel="noopener">Wilhelm Furtwängler · Bayreuth Festival (1951, live)</a></td><td>Famous and weighty, with a very slow Adagio and a wild finish. Older sound.</td></tr>
+    <tr><td><a href="https://classical.music.apple.com/us/album/1452510665" target="_blank" rel="noopener">John Eliot Gardiner · Orchestre Révolutionnaire et Romantique</a></td><td>Period instruments: quick, lean and clear.</td></tr>
+  </table>
+  <h3>Background reading</h3>
+  <p><a href="https://saskatoonsymphony.org/breaking-down-beethoven-9/" target="_blank" rel="noopener" style="color:inherit">Saskatoon Symphony: Breaking down Beethoven 9</a><br>
+  <a href="https://www.michaellewanski.com/blog/2014/7/5/beethoven-symphony-no-9" target="_blank" rel="noopener" style="color:inherit">Michael Lewanski: Beethoven, Symphony No. 9</a></p>
+  <a class="top" href="#top">↑ Back to top</a>
+</section>
+
+</main>
+
+<footer>
+  <a class="back" href="../">← All guides</a><br>
+  Score excerpts are cropped from the CCARH edition (© 2009 Center for Computer Assisted Research in the Humanities, musedata.org/beethoven/sym-9) and are shown here for personal, non-commercial study. Links open Apple Music Classical (in the app if you have it). Listen buttons play Andris Nelsons's recording; the table lists other recordings.
+</footer>
+
+<script>
+  // Show a labeled placeholder if a score image hasn't been added yet.
+  document.querySelectorAll('figure.score img').forEach(function (img) {
+    var fig = img.closest('figure');
+    function miss() { fig.classList.add('missing'); }
+    if (img.complete && img.naturalWidth === 0) miss();
+    img.addEventListener('error', miss);
+  });
+  // Highlight the current section in the sticky bar.
+  var links = {};
+  document.querySelectorAll('nav.bar a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        Object.values(links).forEach(function (a) { a.classList.remove('on'); });
+        var a = links[e.target.id];
+        if (a) { a.classList.add('on'); a.scrollIntoView({ inline: 'center', block: 'nearest' }); }
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+</script>
+</body>
+</html>
